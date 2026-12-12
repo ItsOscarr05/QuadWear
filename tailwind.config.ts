@@ -54,9 +54,14 @@ const config: Config = {
           from: { transform: "translateX(0)" },
           to: { transform: "translateX(-50%)" },
         },
+        "marquee-reverse": {
+          from: { transform: "translateX(-50%)" },
+          to: { transform: "translateX(0)" },
+        },
       },
       animation: {
         marquee: "marquee 45s linear infinite",
+        "marquee-reverse": "marquee-reverse 60s linear infinite",
         // `backwards` (not `both`) so no transform lingers afterwards; a lingering
         // transform would trap position:fixed modals and break card hover lifts.
         "page-in": "page-in 0.35s ease-out backwards",

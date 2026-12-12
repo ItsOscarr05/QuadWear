@@ -21,6 +21,8 @@ const TRUST_REPEATS = 3;
 const TRENDING_LIMIT = 8;
 /** Each Trending marquee group holds at least this many cards so it outruns wide screens. */
 const TRENDING_MIN_CARDS_PER_GROUP = 8;
+/** Marquee pace: a card is 288px wide on desktop, so 5s per card is about 57px per second. */
+const TRENDING_SECONDS_PER_CARD = 5;
 
 export default function HomePage() {
   const [featuredProducts, setFeaturedProducts] = useState<ProductCatalog[]>([]);
@@ -277,7 +279,20 @@ export default function HomePage() {
                 faded edges. The track holds two identical groups so the loop is seamless;
                 it pauses on hover. With reduced motion it becomes a static, wrapped row. */}
             <div className="group mt-12 overflow-hidden px-0 pb-3 pt-1 [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)] motion-reduce:[mask-image:none]">
-              <div className="flex w-max animate-marquee-reverse group-hover:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none motion-reduce:justify-center">
+              <div
+                className="flex w-max animate-marquee-reverse group-hover:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none motion-reduce:justify-center"
+                style={{
+                  // Duration scales with the number of cards per group so the speed stays
+                  // constant no matter how many products there are.
+                  animationDuration: `${
+                    Math.ceil(
+                      TRENDING_MIN_CARDS_PER_GROUP / featuredProducts.length,
+                    ) *
+                    featuredProducts.length *
+                    TRENDING_SECONDS_PER_CARD
+                  }s`,
+                }}
+              >
                 {[0, 1].map((copy) => {
                   const repeats = Math.ceil(
                     TRENDING_MIN_CARDS_PER_GROUP / featuredProducts.length,

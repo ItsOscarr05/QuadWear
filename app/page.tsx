@@ -133,7 +133,7 @@ export default function HomePage() {
                     key={`${label}-${i}`}
                     // Only the first set is real content; repeats are visual filler.
                     aria-hidden={copy === 1 || i >= TRUST_ITEMS.length ? true : undefined}
-                    className="whitespace-nowrap border-r-4 border-black px-8 py-2 text-2xl font-bold text-black md:px-12 md:text-3xl"
+                    className="whitespace-nowrap border-r-4 border-black px-8 py-2 text-xl font-bold text-black md:px-12 md:text-[22px]"
                   >
                     {label}
                   </li>

@@ -229,6 +229,9 @@ export default function ShopAllClient() {
 
   const showMajor = tab !== "merch" && majorOptions.length > 0;
   const showColor = colorOptions.length > 0;
+  const selectedColorName = selectedColor
+    ? (colorOptions.find((c) => c.key === selectedColor)?.name ?? null)
+    : null;
   const showSize = sizeOptions.length > 0;
   const hasAnyFilter = showMajor || showColor || showSize;
 
@@ -323,6 +326,11 @@ export default function ShopAllClient() {
                   <legend className="sr-only">Color</legend>
                   <h2 className={sectionTitle} aria-hidden>
                     Color
+                    {selectedColorName && (
+                      <span className="ml-1 normal-case tracking-normal text-primary">
+                        ({selectedColorName})
+                      </span>
+                    )}
                   </h2>
                   <div className="flex flex-wrap gap-2">
                     {colorOptions.map((c) => {

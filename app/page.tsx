@@ -15,6 +15,8 @@ const TRUST_ITEMS = [
   "100% cotton",
   "Unisex fit",
 ];
+/** How many times the list repeats per marquee group (keeps a group wider than any screen). */
+const TRUST_REPEATS = 3;
 
 export default function HomePage() {
   const [featuredProducts, setFeaturedProducts] = useState<ProductCatalog[]>([]);
@@ -107,32 +109,37 @@ export default function HomePage() {
       </section>
 
       {/* Trust Row */}
-      <section className="bg-white border-b-4 border-black py-8">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* 2 columns on mobile (last item spans both), 5 across on desktop. */}
-          <div className="grid grid-cols-2 md:grid-cols-5 text-center">
-            {TRUST_ITEMS.map((label, i) => {
-              const isLast = i === TRUST_ITEMS.length - 1;
-              return (
-                <div
-                  key={label}
-                  className={[
-                    "flex items-center justify-center border-black px-3 py-4",
-                    // Mobile: divider between the two columns and under every row but the last.
-                    i % 2 === 0 && !isLast ? "border-r-4" : "",
-                    !isLast ? "border-b-4" : "",
-                    // Desktop: vertical dividers only, no horizontal ones.
-                    "md:border-b-0",
-                    isLast ? "col-span-2 md:col-span-1 md:border-r-0" : "md:border-r-4",
-                  ].join(" ")}
-                >
-                  <p className="font-bold text-base md:text-lg text-black">
+      <section
+        className="group overflow-hidden bg-white border-b-4 border-black py-6"
+        aria-label="Why QuadWear"
+      >
+        {/* Right-to-left marquee. The track holds two identical groups, so sliding it by
+            half its width loops seamlessly. Pauses on hover; with reduced motion it
+            becomes a static, wrapped row (second group hidden). */}
+        <div className="flex w-max animate-marquee group-hover:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none motion-reduce:justify-center">
+          {[0, 1].map((copy) => (
+            <ul
+              key={copy}
+              aria-hidden={copy === 1 ? true : undefined}
+              className={`flex shrink-0 items-center ${
+                copy === 1 ? "motion-reduce:hidden" : "motion-reduce:flex-wrap motion-reduce:justify-center"
+              }`}
+            >
+              {/* Repeated so one group is always wider than the screen. */}
+              {Array.from({ length: TRUST_REPEATS }, () => TRUST_ITEMS)
+                .flat()
+                .map((label, i) => (
+                  <li
+                    key={`${label}-${i}`}
+                    // Only the first set is real content; repeats are visual filler.
+                    aria-hidden={copy === 1 || i >= TRUST_ITEMS.length ? true : undefined}
+                    className="whitespace-nowrap border-r-4 border-black px-8 py-2 text-base font-bold text-black md:px-12 md:text-lg"
+                  >
                     {label}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
+                  </li>
+                ))}
+            </ul>
+          ))}
         </div>
       </section>
 

@@ -49,8 +49,14 @@ const config: Config = {
           from: { opacity: "0", transform: "translateY(-8px)" },
           to: { opacity: "1", transform: "none" },
         },
+        // Track holds two identical groups, so sliding half its width loops seamlessly.
+        marquee: {
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(-50%)" },
+        },
       },
       animation: {
+        marquee: "marquee 45s linear infinite",
         // `backwards` (not `both`) so no transform lingers afterwards; a lingering
         // transform would trap position:fixed modals and break card hover lifts.
         "page-in": "page-in 0.35s ease-out backwards",

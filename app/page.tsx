@@ -93,7 +93,7 @@ export default function HomePage() {
           height={457}
           priority
           sizes="(min-width: 768px) 600px, 420px"
-          className="pointer-events-none absolute right-[-12%] top-1/2 h-[640px] w-auto max-w-none -translate-y-1/2 select-none opacity-[0.14] md:right-[-2%] md:h-[740px]"
+          className="pointer-events-none absolute right-[-12%] top-1/2 h-[640px] w-auto max-w-none -translate-y-1/2 -rotate-[14deg] select-none opacity-[0.14] md:right-[2%] md:h-[740px]"
         />
         <div className="relative z-10 max-w-4xl mx-auto text-center">
           <h1 className="text-6xl md:text-7xl font-bold mb-6 text-white">

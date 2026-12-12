@@ -12,12 +12,19 @@ interface QuickViewModalProps {
   product: ProductQuickView
   onClose: () => void
   onAddToCart: () => void
+  /** Color variant to open on (e.g. the one selected on the product card). */
+  initialColorIndex?: number
 }
 
-export default function QuickViewModal({ product, onClose, onAddToCart }: QuickViewModalProps) {
+export default function QuickViewModal({
+  product,
+  onClose,
+  onAddToCart,
+  initialColorIndex = 0,
+}: QuickViewModalProps) {
   const [selectedSize, setSelectedSize] = useState('M')
   const [quantity, setQuantity] = useState(1)
-  const [colorIndex, setColorIndex] = useState(0)
+  const [colorIndex, setColorIndex] = useState(initialColorIndex)
   const [previewColorIndex, setPreviewColorIndex] = useState<number | null>(null)
   const sizes = JSON.parse(product.sizes || '{}')
 
@@ -27,8 +34,9 @@ export default function QuickViewModal({ product, onClose, onAddToCart }: QuickV
   )
 
   useEffect(() => {
-    setColorIndex(0)
+    setColorIndex(initialColorIndex)
     setPreviewColorIndex(null)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [product.id])
 
   const imageColorIndex = previewColorIndex !== null ? previewColorIndex : colorIndex

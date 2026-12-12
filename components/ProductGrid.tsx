@@ -12,6 +12,8 @@ interface ProductGridProps {
   cardVariant?: 'default' | 'square'
   /** Overrides the grid column classes (e.g. when the grid sits beside a sidebar). */
   gridClassName?: string
+  /** Color names being filtered by; each card shows its matching color variant. */
+  preferredColors?: string[]
 }
 
 export default function ProductGrid({
@@ -19,6 +21,7 @@ export default function ProductGrid({
   schoolPrimaryColor,
   cardVariant = 'default',
   gridClassName,
+  preferredColors,
 }: ProductGridProps) {
   if (products.length === 0) {
     return (
@@ -41,7 +44,12 @@ export default function ProductGrid({
   return (
     <div className={gridClass}>
       {products.map((product) => (
-        <ProductCard key={product.id} product={product} variant={cardVariant} />
+        <ProductCard
+          key={product.id}
+          product={product}
+          variant={cardVariant}
+          preferredColors={preferredColors}
+        />
       ))}
     </div>
   )

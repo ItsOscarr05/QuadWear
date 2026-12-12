@@ -8,7 +8,7 @@ import { addToCart } from "@/lib/cart";
 import { majorSlugFromName } from "@/lib/majors";
 import type { ProductFromApi } from "@/lib/types/product";
 import { PRODUCT_IMAGE_DISPLAY_CLASS } from "@/lib/productImageDisplay";
-import { parseColorVariants } from "@/lib/colorVariants";
+import { parseColorVariants, findColorIndex } from "@/lib/colorVariants";
 import ColorSwatchRow from "@/components/ColorSwatchRow";
 import { EmptyStateProductMissing } from "@/components/empty-state";
 import PageBackNav from "@/components/PageBackNav";
@@ -105,8 +105,15 @@ export default function ProductDetailPage() {
     galleryTransitionLock.current = false;
     setImageIndex(0);
     setGalleryImageVisible(true);
-    setSelectedColorIndex(0);
+    // Open on the color linked from the shop (?color=Name), else the default one.
+    const requestedColor = new URLSearchParams(window.location.search).get(
+      "color",
+    );
+    setSelectedColorIndex(
+      findColorIndex(colorVariants, requestedColor ? [requestedColor] : []),
+    );
     setPreviewColorIndex(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [product?.id]);
 
   useEffect(() => {

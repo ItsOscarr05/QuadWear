@@ -11,7 +11,7 @@ import {
 } from "@/lib/wishlist";
 import QuickViewModal from "./QuickViewModal";
 import ColorSwatchRow from "./ColorSwatchRow";
-import { parseColorVariants } from "@/lib/colorVariants";
+import { parseColorVariants, findColorIndex } from "@/lib/colorVariants";
 import { PRODUCT_CARD_IMAGE_DISPLAY_CLASS } from "@/lib/productImageDisplay";
 import type { ProductCatalog } from "@/lib/types/product";
 
@@ -21,11 +21,17 @@ interface ProductCardProps {
    * Square tile: image fills most of the card with tighter type/actions (shop-by-school/major grids).
    */
   variant?: "default" | "square";
+  /**
+   * Color names the shopper is filtering by. The card opens on the first matching
+   * color variant (and links through to it) instead of the default one.
+   */
+  preferredColors?: string[];
 }
 
 export default function ProductCard({
   product,
   variant = "default",
+  preferredColors,
 }: ProductCardProps) {
   const [showQuickView, setShowQuickView] = useState(false);
   const [isWishlisted, setIsWishlisted] = useState(false);
@@ -39,6 +45,14 @@ export default function ProductCard({
     () => parseColorVariants(product.colorVariants),
     [product.colorVariants],
   );
+
+  const preferredIndex = useMemo(
+    () => findColorIndex(colorVariants, preferredColors),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [colorVariants, preferredColors?.join("|")],
+  );
+  const hasColorPreference =
+    !!preferredColors && preferredColors.length > 0 && colorVariants.length > 0;
 
   const imageColorIndex =
     previewColorIndex !== null ? previewColorIndex : colorIndex;
@@ -57,10 +71,11 @@ export default function ProductCard({
       window.removeEventListener("wishlistUpdated", handleWishlistUpdate);
   }, [product.id]);
 
+  // Open on the filtered color (or the default one); re-run when the filter changes.
   useEffect(() => {
-    setColorIndex(0);
+    setColorIndex(preferredIndex);
     setPreviewColorIndex(null);
-  }, [product.id]);
+  }, [product.id, preferredIndex]);
 
   const handleWishlistToggle = () => {
     if (isWishlisted) {
@@ -91,7 +106,9 @@ export default function ProductCard({
   };
 
   const isSquare = variant === "square";
-  const productHref = `/shop/${product.slug}`;
+  const productHref = hasColorPreference
+    ? `/shop/${product.slug}?color=${encodeURIComponent(colorVariants[colorIndex]?.name ?? "")}`
+    : `/shop/${product.slug}`;
 
   return (
     <>
@@ -245,6 +262,7 @@ export default function ProductCard({
       {showQuickView && (
         <QuickViewModal
           product={product}
+          initialColorIndex={colorIndex}
           onClose={() => setShowQuickView(false)}
           onAddToCart={() => {
             window.dispatchEvent(new Event("cartUpdated"));

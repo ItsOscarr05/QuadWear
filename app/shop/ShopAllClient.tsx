@@ -451,6 +451,7 @@ export default function ShopAllClient() {
                 <ProductGrid
                   products={filteredProducts}
                   gridClassName="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6"
+                  preferredColors={selectedColors}
                 />
               )}
             </>

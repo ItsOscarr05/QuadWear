@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import CrossfadeImage from "./CrossfadeImage";
 import { useState, useEffect, useMemo } from "react";
 import { addToCart } from "@/lib/cart";
 import {
@@ -26,12 +26,15 @@ interface ProductCardProps {
    * color variant (and links through to it) instead of the default one.
    */
   preferredColors?: string[];
+  /** Position in the grid; used to stagger the fade-in when cards first appear. */
+  animationIndex?: number;
 }
 
 export default function ProductCard({
   product,
   variant = "default",
   preferredColors,
+  animationIndex = 0,
 }: ProductCardProps) {
   const [showQuickView, setShowQuickView] = useState(false);
   const [isWishlisted, setIsWishlisted] = useState(false);
@@ -113,11 +116,12 @@ export default function ProductCard({
   return (
     <>
       <div
-        className={
+        className={`animate-card-in ${
           isSquare
             ? "card-sticker group flex aspect-square min-h-0 flex-col overflow-hidden !p-2 sm:!p-3"
             : "card-sticker group"
-        }
+        }`}
+        style={{ animationDelay: `${Math.min(animationIndex, 8) * 50}ms` }}
       >
         <Link
           href={productHref}
@@ -154,10 +158,9 @@ export default function ProductCard({
                 ))}
               </div>
             )}
-            <Image
+            <CrossfadeImage
               src={displayImage}
               alt={product.name}
-              fill
               className={`${PRODUCT_CARD_IMAGE_DISPLAY_CLASS} transition-transform duration-300 group-hover:brightness-[1.06]`}
             />
             <button

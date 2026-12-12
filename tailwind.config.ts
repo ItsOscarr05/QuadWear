@@ -36,6 +36,27 @@ const config: Config = {
           },
         },
       },
+      keyframes: {
+        "page-in": {
+          from: { opacity: "0", transform: "translateY(8px)" },
+          to: { opacity: "1", transform: "none" },
+        },
+        "card-in": {
+          from: { opacity: "0", transform: "translateY(14px) scale(0.98)" },
+          to: { opacity: "1", transform: "none" },
+        },
+        "slide-down": {
+          from: { opacity: "0", transform: "translateY(-8px)" },
+          to: { opacity: "1", transform: "none" },
+        },
+      },
+      animation: {
+        // `backwards` (not `both`) so no transform lingers afterwards; a lingering
+        // transform would trap position:fixed modals and break card hover lifts.
+        "page-in": "page-in 0.35s ease-out backwards",
+        "card-in": "card-in 0.4s ease-out backwards",
+        "slide-down": "slide-down 0.25s ease-out backwards",
+      },
       fontFamily: {
         heading: ["var(--font-heading)", "cursive"],
         body: ["var(--font-body)", "cursive"],

@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import PageBackNav from "@/components/PageBackNav";
 import ProductGrid from "@/components/ProductGrid";
+import ProductGridSkeleton from "@/components/ProductGridSkeleton";
 import { EmptyStateCatalog } from "@/components/empty-state";
 import { parseColorVariants } from "@/lib/colorVariants";
 import { majorSlugFromName } from "@/lib/majors";
@@ -288,7 +289,11 @@ export default function ShopAllClient() {
               </button>
             )}
 
-            <div className={`${filtersOpen ? "block" : "hidden"} lg:block`}>
+            <div
+              className={`${
+                filtersOpen ? "block animate-slide-down" : "hidden"
+              } lg:block lg:animate-none`}
+            >
               {showMajor && (
                 <fieldset className={sectionWrap}>
                   <legend className="sr-only">Major</legend>
@@ -392,9 +397,7 @@ export default function ShopAllClient() {
 
         <div className="min-w-0">
           {loading ? (
-            <div className="text-center py-12">
-              <p className="text-gray-500">Loading products...</p>
-            </div>
+            <ProductGridSkeleton gridClassName="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6" />
           ) : inCategory.length === 0 ? (
             <div className="max-w-lg mx-auto py-8">
               {tab === "merch" ? (

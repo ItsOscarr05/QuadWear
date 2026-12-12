@@ -43,9 +43,10 @@ export default function ProductGrid({
 
   return (
     <div className={gridClass}>
-      {products.map((product) => (
+      {products.map((product, index) => (
         <ProductCard
           key={product.id}
+          animationIndex={index}
           product={product}
           variant={cardVariant}
           preferredColors={preferredColors}

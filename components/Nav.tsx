@@ -148,7 +148,10 @@ export default function Nav() {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div id="mobile-menu" className="border-t-4 border-black md:hidden">
+        <div
+          id="mobile-menu"
+          className="animate-slide-down border-t-4 border-black md:hidden"
+        >
           <ul className="mx-auto max-w-7xl px-4 py-2">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>

@@ -26,10 +26,10 @@ export default function Footer() {
             <ul className="space-y-2 text-sm text-white/80">
               <li>
                 <Link
-                  href="/shop/university"
+                  href="/shop"
                   className="hover:text-accent transition-colors"
                 >
-                  By University
+                  All Products
                 </Link>
               </li>
               <li>
@@ -37,7 +37,15 @@ export default function Footer() {
                   href="/shop/major"
                   className="hover:text-accent transition-colors"
                 >
-                  By Major
+                  Majors
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/shop/merch"
+                  className="hover:text-accent transition-colors"
+                >
+                  QuadWear Merch
                 </Link>
               </li>
             </ul>

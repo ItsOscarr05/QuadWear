@@ -22,8 +22,9 @@ model Product {
   designImage String   // hand-drawn preview URL
   mockupImage String   // shirt mockup URL
   badges      String   // JSON array as string: ["New", "Best Seller", "Limited Run", "Campus Favorite"]
-  university  String   // "JMU"
-  major       String   // "Computer Science"
+  category    String   @default("major") // "major" | "merch"
+  university  String?  // "JMU" (optional; not used for merch)
+  major       String?  // "Computer Science" (optional; not used for merch)
   colors      String   // JSON array as string: ["purple", "white"]
   sizes       String   // JSON object as string: {"S": 10, "M": 15, "L": 8, ...}
   colorVariants String? // JSON [{ name, hex, front, back }, ...]; first = default

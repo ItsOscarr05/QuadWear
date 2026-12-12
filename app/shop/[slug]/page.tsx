@@ -5,7 +5,6 @@ import { useParams, useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { addToCart } from "@/lib/cart";
-import { getUniversityByName } from "@/lib/universities";
 import { majorSlugFromName } from "@/lib/majors";
 import type { ProductFromApi } from "@/lib/types/product";
 import { PRODUCT_IMAGE_DISPLAY_CLASS } from "@/lib/productImageDisplay";
@@ -195,14 +194,21 @@ export default function ProductDetailPage() {
   const sizes = JSON.parse(product.sizes || "{}");
   const availableSizes = Object.keys(sizes).filter((size) => sizes[size] > 0);
 
-  const uniMeta = getUniversityByName(product.university);
-  const uniSlug =
-    uniMeta?.slug ?? product.university.toLowerCase().replace(/\s+/g, "-");
-  const sameSchoolMajorHref = `/shop/university/${uniSlug}?major=${encodeURIComponent(majorSlugFromName(product.major))}`;
+  const isMerch = product.category === "merch";
+  const majorName = product.major ?? "";
+  const collectionHref = isMerch
+    ? "/shop/merch"
+    : majorName
+      ? `/shop/major/${majorSlugFromName(majorName)}`
+      : "/shop";
+  const collectionLabel = isMerch ? "QuadWear Merch" : majorName;
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <PageBackNav href="/shop" label="← Back to shop" />
+      <PageBackNav
+        href={collectionHref}
+        label={collectionLabel ? `← Back to ${collectionLabel}` : "← Back to shop"}
+      />
       <div className="grid md:grid-cols-[1.12fr_1fr] gap-8 mb-12">
         {/* Product image gallery (mockup + design when both exist) */}
         <div className="relative aspect-square overflow-hidden rounded-xl bg-white">
@@ -289,9 +295,9 @@ export default function ProductDetailPage() {
           </div>
 
           <h1 className="text-4xl font-bold mb-2">{product.name}</h1>
-          <p className="text-xl text-gray-600 mb-4">
-            {product.university} • {product.major}
-          </p>
+          {collectionLabel && (
+            <p className="text-xl text-gray-600 mb-4">{collectionLabel}</p>
+          )}
 
           <p className="text-3xl font-bold text-primary mb-6">
             ${(product.price / 100).toFixed(2)}
@@ -393,24 +399,27 @@ export default function ProductDetailPage() {
       </div>
 
       {/* Designed for section */}
-      <div className="border-t-2 border-gray-200 pt-8 mb-8">
-        <h2 className="text-2xl font-bold mb-4">
-          Designed for {product.major} students
-        </h2>
-        <p className="text-gray-700">
-          This design celebrates the {product.major} major at{" "}
-          {product.university}. Perfect for study groups, clubs, and classes.
-        </p>
-      </div>
+      {!isMerch && majorName && (
+        <div className="border-t-2 border-gray-200 pt-8 mb-8">
+          <h2 className="text-2xl font-bold mb-4">
+            Designed for {majorName} students
+          </h2>
+          <p className="text-gray-700">
+            This hand-drawn design celebrates the {majorName} major. Perfect
+            for study groups, clubs, and classes.
+          </p>
+        </div>
+      )}
 
       {/* You might also like */}
       <div className="border-t-2 border-gray-200 pt-8">
         <h2 className="text-2xl font-bold mb-6">You might also like</h2>
-        <Link
-          href={sameSchoolMajorHref}
-          className="text-primary hover:underline"
-        >
-          View all {product.major} designs at {product.university} →
+        <Link href={collectionHref} className="text-primary hover:underline">
+          {isMerch
+            ? "View all QuadWear merch →"
+            : majorName
+              ? `View all ${majorName} designs →`
+              : "Browse the shop →"}
         </Link>
       </div>
 

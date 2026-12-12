@@ -21,14 +21,15 @@ export type ProductCatalog = Pick<
   | "designImage"
   | "mockupImage"
   | "badges"
+  | "category"
   | "university"
   | "major"
   | "colorVariants"
+  | "sizes"
 >;
 
 /** Quick view modal: catalog fields plus optional detail fields from full product rows. */
 export type ProductQuickView = ProductCatalog & {
   description?: string;
   colors?: string;
-  sizes?: string;
 };

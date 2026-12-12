@@ -76,7 +76,7 @@ export default function QuickViewModal({ product, onClose, onAddToCart }: QuickV
               <div>
                 <h2 className="text-2xl font-bold mb-2">{product.name}</h2>
                 <p className="text-gray-600">
-                  {product.university} • {product.major}
+                  {product.category === 'merch' ? 'QuadWear Merch' : product.major}
                 </p>
               </div>
               <button type="button" onClick={onClose} className="text-gray-400 hover:text-gray-600">

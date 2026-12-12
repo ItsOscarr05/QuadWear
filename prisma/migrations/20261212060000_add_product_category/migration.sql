@@ -1,0 +1,4 @@
+-- AlterTable
+ALTER TABLE "Product" ADD COLUMN "category" TEXT NOT NULL DEFAULT 'major',
+ALTER COLUMN "university" DROP NOT NULL,
+ALTER COLUMN "major" DROP NOT NULL;

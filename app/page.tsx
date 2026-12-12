@@ -19,7 +19,7 @@ export default function HomePage() {
 
   const fetchFeaturedProducts = async () => {
     try {
-      const response = await fetch("/api/products?university=JMU");
+      const response = await fetch("/api/products?category=major");
       const data = (await response.json()) as unknown;
       const products = Array.isArray(data) ? (data as ProductCatalog[]) : [];
       const sorted = [...products].sort((a, b) => a.name.localeCompare(b.name));
@@ -79,21 +79,20 @@ export default function HomePage() {
           </p>
           <p className="text-base md:text-lg text-white/70 max-w-2xl mx-auto mb-10 leading-relaxed">
             We believe your major deserves more than generic merch—so we create
-            hand-drawn designs that celebrate what you actually study, at the
-            schools you call home.
+            hand-drawn designs that celebrate what you actually study.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
-              href="/shop/university"
+              href="/shop/major"
               className="btn-primary text-lg inline-block"
             >
-              Shop by University
+              Shop Majors
             </Link>
             <Link
-              href="/shop/major"
+              href="/shop/merch"
               className="btn-secondary text-lg inline-block"
             >
-              Browse all Majors
+              Shop Merch
             </Link>
           </div>
         </div>
@@ -162,11 +161,8 @@ export default function HomePage() {
                 })}
               </div>
               <div className="text-center mt-12">
-                <Link
-                  href="/shop/university/jmu"
-                  className="btn-secondary inline-block"
-                >
-                  View All JMU Designs
+                <Link href="/shop" className="btn-secondary inline-block">
+                  Shop All Designs
                 </Link>
               </div>
             </>
@@ -174,10 +170,10 @@ export default function HomePage() {
             <div className="max-w-lg mx-auto mt-12">
               <EmptyStateFeatured>
                 <Link
-                  href="/shop/university"
+                  href="/shop/major"
                   className="btn-primary inline-block"
                 >
-                  Shop by university
+                  Shop majors
                 </Link>
                 <Link href="/shop" className="btn-secondary inline-block">
                   Browse shop
@@ -321,10 +317,10 @@ export default function HomePage() {
                 </svg>
               </div>
               <h3 className="font-bold text-xl mb-3 text-white">
-                Choose Your School
+                Pick Your Major
               </h3>
               <p className="text-white/80">
-                Select your campus from our growing list of Virginia schools.
+                Find your field of study, from Business to Engineering.
               </p>
             </div>
             <div className="text-center">
@@ -344,7 +340,7 @@ export default function HomePage() {
                 </svg>
               </div>
               <h3 className="font-bold text-xl mb-3 text-white">
-                Pick Your Major
+                Choose Your Design
               </h3>
               <p className="text-white/80">
                 Browse hand-drawn designs created specifically for your major.
@@ -464,6 +460,24 @@ export default function HomePage() {
                 <p className="font-bold text-lg text-black">{m.name}</p>
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* QuadWear Merch band */}
+      <section className="bg-white py-20 px-4 border-b-4 border-black">
+        <div className="max-w-3xl mx-auto">
+          <div className="card-sticker text-center p-8 md:p-10">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-black">
+              QuadWear Merch
+            </h2>
+            <p className="text-lg text-gray-700 mb-6">
+              Rep the brand, not just your major. Our own QuadWear gear is on
+              the way.
+            </p>
+            <Link href="/shop/merch" className="btn-primary inline-block">
+              Shop Merch
+            </Link>
           </div>
         </div>
       </section>

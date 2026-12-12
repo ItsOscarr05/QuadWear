@@ -2,9 +2,11 @@
 
 import { useMemo, useRef, useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { UNIVERSITIES } from "@/lib/universities";
 import { MAJORS } from "@/lib/majors";
 import { EmptySearchHint } from "@/components/empty-state";
+
+const MERCH_ENTRY = { label: "QuadWear Merch", href: "/shop/merch" };
+const MERCH_KEYWORDS = ["merch", "quadwear", "quadwear merch"];
 
 export default function NavSearch() {
   const router = useRouter();
@@ -12,27 +14,21 @@ export default function NavSearch() {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const { universities, majors } = useMemo(() => {
+  const { majors, showMerch } = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) {
-      return {
-        universities: [] as typeof UNIVERSITIES,
-        majors: [] as typeof MAJORS,
-      };
+      return { majors: [] as typeof MAJORS, showMerch: false };
     }
-    // Match on full school names only—not abbreviations or slug shortcuts (e.g. "jmu")
-    const universities = UNIVERSITIES.filter((u) =>
-      u.fullName.toLowerCase().startsWith(q),
-    );
     const majors = MAJORS.filter(
       (m) =>
         m.name.toLowerCase().startsWith(q) ||
         m.slug.replace(/-/g, " ").startsWith(q),
     );
-    return { universities, majors };
+    const showMerch = MERCH_KEYWORDS.some((k) => k.startsWith(q));
+    return { majors, showMerch };
   }, [query]);
 
-  const hasResults = universities.length > 0 || majors.length > 0;
+  const hasResults = majors.length > 0 || showMerch;
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -47,14 +43,8 @@ export default function NavSearch() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const goUniversity = (slug: string) => {
-    router.push(`/shop/university/${slug}`);
-    setQuery("");
-    setOpen(false);
-  };
-
-  const goMajor = (slug: string) => {
-    router.push(`/shop/major/${slug}`);
+  const goTo = (href: string) => {
+    router.push(href);
     setQuery("");
     setOpen(false);
   };
@@ -63,12 +53,12 @@ export default function NavSearch() {
     if (e.key !== "Enter") return;
     e.preventDefault();
     if (!query.trim()) return;
-    if (universities.length > 0) {
-      goUniversity(universities[0].slug);
+    if (majors.length > 0) {
+      goTo(`/shop/major/${majors[0].slug}`);
       return;
     }
-    if (majors.length > 0) {
-      goMajor(majors[0].slug);
+    if (showMerch) {
+      goTo(MERCH_ENTRY.href);
     }
   };
 
@@ -81,7 +71,7 @@ export default function NavSearch() {
       className="relative w-[min(100%,16rem)] shrink-0 sm:w-[min(100%,17rem)] md:w-[min(100%,18rem)] lg:w-[min(100%,22rem)] xl:w-[min(100%,26.5rem)] max-w-[425px]"
     >
       <label htmlFor="nav-search" className="sr-only">
-        Search universities and majors
+        Search majors and merch
       </label>
       <div className="relative">
         <span className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-500">
@@ -104,7 +94,7 @@ export default function NavSearch() {
           id="nav-search"
           type="search"
           autoComplete="off"
-          placeholder="Universities & majors…"
+          placeholder="Majors & merch…"
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
@@ -127,27 +117,6 @@ export default function NavSearch() {
             </div>
           ) : (
             <>
-              {universities.length > 0 && (
-                <div>
-                  <p className="sticky top-0 bg-gray-100 px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-gray-700">
-                    Universities
-                  </p>
-                  <ul>
-                    {universities.map((u) => (
-                      <li key={u.slug}>
-                        <button
-                          type="button"
-                          role="option"
-                          className="w-full px-3 py-2 text-left text-sm font-semibold text-black hover:bg-primary hover:text-white"
-                          onClick={() => goUniversity(u.slug)}
-                        >
-                          {u.fullName}
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
               {majors.length > 0 && (
                 <div>
                   <p className="sticky top-0 bg-gray-100 px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-gray-700">
@@ -160,12 +129,31 @@ export default function NavSearch() {
                           type="button"
                           role="option"
                           className="w-full px-3 py-2 text-left text-sm font-semibold text-black hover:bg-primary hover:text-white"
-                          onClick={() => goMajor(m.slug)}
+                          onClick={() => goTo(`/shop/major/${m.slug}`)}
                         >
                           {m.name}
                         </button>
                       </li>
                     ))}
+                  </ul>
+                </div>
+              )}
+              {showMerch && (
+                <div>
+                  <p className="sticky top-0 bg-gray-100 px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-gray-700">
+                    Merch
+                  </p>
+                  <ul>
+                    <li>
+                      <button
+                        type="button"
+                        role="option"
+                        className="w-full px-3 py-2 text-left text-sm font-semibold text-black hover:bg-primary hover:text-white"
+                        onClick={() => goTo(MERCH_ENTRY.href)}
+                      >
+                        {MERCH_ENTRY.label}
+                      </button>
+                    </li>
                   </ul>
                 </div>
               )}

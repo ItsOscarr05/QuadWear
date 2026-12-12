@@ -54,11 +54,19 @@ npm run dev
 
 Products can be added via **Prisma Studio** (`npx prisma studio`), **`npx prisma db seed`** (example row only), or any SQL client against your PostgreSQL database.
 
-### Canonical `university` and `major` strings
+### Product `category`
+
+Every product has a `category`:
+
+- **`major`** (default): a hand-drawn major design. Shown under **Majors** and `/shop/major/[slug]`. Set `major` to a canonical major name (below).
+- **`merch`**: QuadWear brand merch. Shown under **Merch** (`/shop/merch`). `major` and `university` can be left empty.
+
+School-branded (licensed) apparel is sold in person via wholesale and is not browsable on the site, so `university` is optional and not used for navigation.
+
+### Canonical `major` strings
 
 Filters and shop URLs rely on **exact** matches:
 
-- **`university`** must equal the `name` field from [`lib/universities.ts`](lib/universities.ts) (e.g. `"JMU"`, `"UVA"`, `"Virginia Tech"`). Do **not** use `fullName`, `slug`, or abbreviations unless they match `name` exactly.
 - **`major`** should match the `name` field from [`lib/majors.ts`](lib/majors.ts) (e.g. `"Computer Science"`, `"Nursing"`). If you use a major not in that list, filters still work, but major landing pages and slugs use a fallback slug derived from the string.
 
 ### JSON fields (copy-paste examples)
@@ -79,15 +87,16 @@ Use paths under [`public/`](public/) (e.g. `/products/my-shirt-mockup.png`) or a
 
 ### Featured products on the home page
 
-The landing page loads featured products with `?university=JMU` (see [`app/page.tsx`](app/page.tsx)). Either add products with `university` set to **`JMU`**, or change that fetch to another canonical `name` / remove the filter once you have a broader catalog.
+The landing page loads featured products with `?category=major` and shows the first four by name (see [`app/page.tsx`](app/page.tsx)).
 
 ### Product schema (reference)
 
 - `name`: Product name
 - `slug`: URL-friendly identifier (must be unique); product page is `/shop/[slug]`
 - `price`: Price in cents
-- `university`: Canonical university `name` (see above)
-- `major`: Canonical major `name` (see above)
+- `category`: `"major"` (default) or `"merch"`
+- `university`: Optional; not used for browsing
+- `major`: Canonical major `name` (see above); optional for merch
 - `designImage`: URL to hand-drawn preview image
 - `mockupImage`: URL to shirt mockup image
 - `badges`: JSON array string

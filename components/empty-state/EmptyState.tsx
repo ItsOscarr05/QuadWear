@@ -115,7 +115,7 @@ export function EmptyStateCart({
 /** Preset: no products (grid / filters) */
 export function EmptyStateCatalog({
   title = "Fresh racks, zero shirts (for now)",
-  description = "We’re sketching more designs. Peek another school, major, or swing back soon.",
+  description = "We’re sketching more designs. Peek another major or swing back soon.",
   className,
   children,
   schoolPrimaryColor,
@@ -156,7 +156,7 @@ export function EmptyStateProductMissing({
       className={className}
       visual={<IllustrationShirtMystery className={visualClass.default} />}
       title="This tee went off-map"
-      description="That product isn’t here—maybe it graduated early. Try the shop hub."
+      description="That product isn’t here—maybe it graduated early. Try the shop."
     >
       {children}
     </EmptyState>
@@ -238,7 +238,7 @@ export function EmptySearchHint({ className }: { className?: string }) {
       className={className}
       visual={<IllustrationSearchEmpty className={visualClass.compact} />}
       title="No matches (yet)"
-      description="Try a school’s full name or a major—spelling counts, vibes optional."
+      description="Try a major or “merch”—spelling counts, vibes optional."
     />
   );
 }

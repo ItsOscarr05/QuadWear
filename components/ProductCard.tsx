@@ -200,7 +200,7 @@ export default function ProductCard({
                 : "mb-2 text-sm text-gray-600"
             }
           >
-            {product.university} • {product.major}
+            {product.category === "merch" ? "QuadWear Merch" : product.major}
           </p>
           <p
             className={

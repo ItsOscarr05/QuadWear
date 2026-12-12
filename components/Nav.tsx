@@ -50,16 +50,16 @@ export default function Nav() {
             Shop
           </Link>
           <Link
-            href="/shop/university"
-            className="text-black hover:text-primary transition-colors font-bold text-lg whitespace-nowrap"
-          >
-            Universities
-          </Link>
-          <Link
             href="/shop/major"
             className="text-black hover:text-primary transition-colors font-bold text-lg whitespace-nowrap"
           >
             Majors
+          </Link>
+          <Link
+            href="/shop/merch"
+            className="text-black hover:text-primary transition-colors font-bold text-lg whitespace-nowrap"
+          >
+            Merch
           </Link>
           <Link
             href="/about"

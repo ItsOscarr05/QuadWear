@@ -1,8 +1,9 @@
 import { notFound, redirect } from "next/navigation";
+import { getMajorBySlug } from "@/lib/majors";
 import { getUniversityBySlug } from "@/lib/universities";
 
 /**
- * Legacy URLs: /jmu/computer-science → /shop/university/jmu?major=computer-science
+ * Legacy URLs: /jmu/computer-science → /shop/major/computer-science
  */
 export default async function LegacyUniversityMajorRedirect({
   params,
@@ -13,7 +14,5 @@ export default async function LegacyUniversityMajorRedirect({
   if (!getUniversityBySlug(university)) {
     notFound();
   }
-  redirect(
-    `/shop/university/${university}?major=${encodeURIComponent(major)}`
-  );
+  redirect(getMajorBySlug(major) ? `/shop/major/${major}` : "/shop");
 }

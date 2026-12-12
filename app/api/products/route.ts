@@ -4,6 +4,7 @@ import { prisma } from '@/lib/prisma'
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url)
+    const category = searchParams.get('category')
     const university = searchParams.get('university')
     const major = searchParams.get('major')
     const size = searchParams.get('size')
@@ -14,6 +15,11 @@ export async function GET(request: Request) {
     let products = await prisma.product.findMany({
       orderBy: { createdAt: 'desc' },
     })
+
+    // Filter by category ("major" | "merch")
+    if (category) {
+      products = products.filter((p) => p.category === category)
+    }
 
     // Filter by university
     if (university) {

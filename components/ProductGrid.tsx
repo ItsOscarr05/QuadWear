@@ -6,33 +6,37 @@ import type { ProductCatalog } from '@/lib/types/product'
 
 interface ProductGridProps {
   products: ProductCatalog[]
-  /** When set (e.g. on a university shop page), tinted grad-cap matches school branding. */
+  /** Optional tint for the empty-state grad-cap illustration. */
   schoolPrimaryColor?: string
-  /** Square product tiles for school/major browse pages */
+  /** Square product tiles for major/merch browse pages */
   cardVariant?: 'default' | 'square'
+  /** Overrides the grid column classes (e.g. when the grid sits beside a sidebar). */
+  gridClassName?: string
 }
 
 export default function ProductGrid({
   products,
   schoolPrimaryColor,
   cardVariant = 'default',
+  gridClassName,
 }: ProductGridProps) {
   if (products.length === 0) {
     return (
       <div className="max-w-lg mx-auto py-8">
         <EmptyStateCatalog
           schoolPrimaryColor={schoolPrimaryColor}
-          title="Filters cranked, racks empty"
-          description="Nothing matches that combo—loosen a filter or browse another school or major."
+          title="Racks empty (for now)"
+          description="Nothing here yet—browse another major or check back soon."
         />
       </div>
     )
   }
 
   const gridClass =
-    cardVariant === 'square'
+    gridClassName ??
+    (cardVariant === 'square'
       ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-7'
-      : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6'
+      : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6')
 
   return (
     <div className={gridClass}>

@@ -114,13 +114,13 @@ export default function HomePage() {
 
       {/* Trust Row */}
       <section
-        className="group overflow-hidden bg-white border-b-4 border-black py-6"
+        className="overflow-hidden bg-white border-b-4 border-black py-6"
         aria-label="Why QuadWear"
       >
         {/* Right-to-left marquee. The track holds two identical groups, so sliding it by
-            half its width loops seamlessly. Pauses on hover; with reduced motion it
-            becomes a static, wrapped row (second group hidden). */}
-        <div className="flex w-max animate-marquee group-hover:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none motion-reduce:justify-center">
+            half its width loops seamlessly. Never pauses (nothing to click); with
+            reduced motion it becomes a static, wrapped row (second group hidden). */}
+        <div className="flex w-max animate-marquee motion-reduce:w-full motion-reduce:animate-none motion-reduce:justify-center">
           {[0, 1].map((copy) => (
             <ul
               key={copy}

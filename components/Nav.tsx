@@ -9,10 +9,14 @@ import NavSearch from "@/components/NavSearch";
 
 const NAV_LINKS = [
   { href: "/shop", label: "Shop" },
-  { href: "/shop/major", label: "Majors" },
-  { href: "/shop/merch", label: "Merch" },
+  { href: "/shipping", label: "Shipping" },
+  { href: "/contact", label: "Contact" },
   { href: "/about", label: "About" },
 ];
+
+function isActive(pathname: string, href: string) {
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
 export default function Nav() {
   const [cartCount, setCartCount] = useState(0);
@@ -63,7 +67,12 @@ export default function Nav() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-black hover:text-primary transition-colors font-bold text-lg whitespace-nowrap"
+              aria-current={isActive(pathname, link.href) ? "page" : undefined}
+              className={`font-bold text-lg whitespace-nowrap transition-colors hover:text-primary ${
+                isActive(pathname, link.href)
+                  ? "text-primary underline decoration-4 underline-offset-8"
+                  : "text-black"
+              }`}
             >
               {link.label}
             </Link>
@@ -145,7 +154,10 @@ export default function Nav() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="block py-3 text-lg font-bold text-black transition-colors hover:text-primary"
+                  aria-current={isActive(pathname, link.href) ? "page" : undefined}
+                  className={`block py-3 text-lg font-bold transition-colors hover:text-primary ${
+                    isActive(pathname, link.href) ? "text-primary" : "text-black"
+                  }`}
                 >
                   {link.label}
                 </Link>

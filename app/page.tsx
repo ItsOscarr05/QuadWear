@@ -83,13 +83,13 @@ export default function HomePage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
-              href="/shop/major"
+              href="/shop?category=major"
               className="btn-primary text-lg inline-block"
             >
               Shop Majors
             </Link>
             <Link
-              href="/shop/merch"
+              href="/shop?category=merch"
               className="btn-secondary text-lg inline-block"
             >
               Shop Merch
@@ -169,13 +169,7 @@ export default function HomePage() {
           ) : (
             <div className="max-w-lg mx-auto mt-12">
               <EmptyStateFeatured>
-                <Link
-                  href="/shop/major"
-                  className="btn-primary inline-block"
-                >
-                  Shop majors
-                </Link>
-                <Link href="/shop" className="btn-secondary inline-block">
+                <Link href="/shop" className="btn-primary inline-block">
                   Browse shop
                 </Link>
               </EmptyStateFeatured>
@@ -454,7 +448,7 @@ export default function HomePage() {
             {MAJORS.map((m) => (
               <Link
                 key={m.slug}
-                href={`/shop/major/${m.slug}`}
+                href={`/shop?major=${m.slug}`}
                 className="bg-white rounded-lg p-6 text-center transition-all duration-200 border-4 border-primary hover:border-accent"
               >
                 <p className="font-bold text-lg text-black">{m.name}</p>
@@ -475,7 +469,10 @@ export default function HomePage() {
               Rep the brand, not just your major. Our own QuadWear gear is on
               the way.
             </p>
-            <Link href="/shop/merch" className="btn-primary inline-block">
+            <Link
+              href="/shop?category=merch"
+              className="btn-primary inline-block"
+            >
               Shop Merch
             </Link>
           </div>

@@ -58,8 +58,8 @@ Products can be added via **Prisma Studio** (`npx prisma studio`), **`npx prisma
 
 Every product has a `category`:
 
-- **`major`** (default): a hand-drawn major design. Shown under **Majors** and `/shop/major/[slug]`. Set `major` to a canonical major name (below).
-- **`merch`**: QuadWear brand merch. Shown under **Merch** (`/shop/merch`). `major` and `university` can be left empty.
+- **`major`** (default): a hand-drawn major design. Shown under the **Majors** category on `/shop` and found with the Major filter (`/shop?major=[slug]`). Set `major` to a canonical major name (below).
+- **`merch`**: QuadWear brand merch. Shown under the **QuadWear Merch** category (`/shop?category=merch`). `major` and `university` can be left empty.
 
 School-branded (licensed) apparel is sold in person via wholesale and is not browsable on the site, so `university` is optional and not used for navigation.
 

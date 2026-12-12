@@ -197,9 +197,9 @@ export default function ProductDetailPage() {
   const isMerch = product.category === "merch";
   const majorName = product.major ?? "";
   const collectionHref = isMerch
-    ? "/shop/merch"
+    ? "/shop?category=merch"
     : majorName
-      ? `/shop/major/${majorSlugFromName(majorName)}`
+      ? `/shop?major=${majorSlugFromName(majorName)}`
       : "/shop";
   const collectionLabel = isMerch ? "QuadWear Merch" : majorName;
 

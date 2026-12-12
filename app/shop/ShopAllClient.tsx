@@ -377,14 +377,6 @@ export default function ShopAllClient() {
               )}
             </div>
 
-            {tab !== "merch" && (
-              <Link
-                href="/shop/major"
-                className="mt-5 inline-block text-sm font-semibold text-primary hover:underline"
-              >
-                Browse by major →
-              </Link>
-            )}
           </div>
         </aside>
 
@@ -400,7 +392,10 @@ export default function ShopAllClient() {
                   title="QuadWear merch is dropping soon"
                   description="Our own QuadWear gear is on the way. Check back soon."
                 >
-                  <Link href="/shop/major" className="btn-primary inline-block">
+                  <Link
+                    href="/shop?category=major"
+                    className="btn-primary inline-block"
+                  >
                     Shop majors
                   </Link>
                 </EmptyStateCatalog>

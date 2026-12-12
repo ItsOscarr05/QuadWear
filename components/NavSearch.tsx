@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { MAJORS } from "@/lib/majors";
 import { EmptySearchHint } from "@/components/empty-state";
 
-const MERCH_ENTRY = { label: "QuadWear Merch", href: "/shop/merch" };
+const MERCH_ENTRY = { label: "QuadWear Merch", href: "/shop?category=merch" };
 const MERCH_KEYWORDS = ["merch", "quadwear", "quadwear merch"];
 
 /** Fixed widths beside the nav links on desktop — do not flex-grow or it overlaps the centered links. */
@@ -59,7 +59,7 @@ export default function NavSearch({ fullWidth = false }: { fullWidth?: boolean }
     e.preventDefault();
     if (!query.trim()) return;
     if (majors.length > 0) {
-      goTo(`/shop/major/${majors[0].slug}`);
+      goTo(`/shop?major=${majors[0].slug}`);
       return;
     }
     if (showMerch) {
@@ -133,7 +133,7 @@ export default function NavSearch({ fullWidth = false }: { fullWidth?: boolean }
                           type="button"
                           role="option"
                           className="w-full px-3 py-2 text-left text-sm font-semibold text-black hover:bg-primary hover:text-white"
-                          onClick={() => goTo(`/shop/major/${m.slug}`)}
+                          onClick={() => goTo(`/shop?major=${m.slug}`)}
                         >
                           {m.name}
                         </button>

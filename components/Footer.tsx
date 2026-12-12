@@ -34,7 +34,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="/shop/major"
+                  href="/shop?category=major"
                   className="hover:text-accent transition-colors"
                 >
                   Majors
@@ -42,7 +42,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="/shop/merch"
+                  href="/shop?category=merch"
                   className="hover:text-accent transition-colors"
                 >
                   QuadWear Merch

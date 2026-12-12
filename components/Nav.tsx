@@ -45,7 +45,7 @@ export default function Nav() {
   }, [pathname]);
 
   return (
-    <nav className="sticky top-0 z-50 w-full border-b-4 border-black bg-white">
+    <nav className="sticky top-0 z-50 w-full border-b-4 border-black bg-black text-white">
       {/* Desktop: logo | links centered in remaining space | search + cart.
           Mobile: logo | cart + menu button, with search on its own row below. */}
       <div className="mx-auto flex min-h-[4rem] w-full max-w-7xl items-center gap-2 px-4 sm:gap-3 sm:px-6 lg:gap-6 lg:px-8">
@@ -54,10 +54,10 @@ export default function Nav() {
           className="relative z-40 flex shrink-0 items-center md:ml-4 lg:ml-6"
         >
           <Image
-            src="/quadwear-logo.png"
+            src="/quadwear_inverted_transparent.png"
             alt="QuadWear"
-            width={380}
-            height={256}
+            width={1024}
+            height={1024}
             className="h-16 w-auto object-contain md:h-24"
           />
         </Link>
@@ -68,10 +68,10 @@ export default function Nav() {
               key={link.href}
               href={link.href}
               aria-current={isActive(pathname, link.href) ? "page" : undefined}
-              className={`font-bold text-lg whitespace-nowrap transition-colors hover:text-primary ${
+              className={`font-bold text-lg whitespace-nowrap transition-colors hover:text-accent ${
                 isActive(pathname, link.href)
-                  ? "text-primary underline decoration-4 underline-offset-8"
-                  : "text-black"
+                  ? "text-accent underline decoration-4 underline-offset-8"
+                  : "text-white"
               }`}
             >
               {link.label}
@@ -89,7 +89,7 @@ export default function Nav() {
             className="relative mr-1 shrink-0 sm:mr-2 lg:mr-4"
           >
             <svg
-              className="h-8 w-8 text-black transition-colors hover:text-accent"
+              className="h-8 w-8 text-white transition-colors hover:text-accent"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -113,7 +113,7 @@ export default function Nav() {
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
-            className="shrink-0 text-black transition-colors hover:text-primary md:hidden"
+            className="shrink-0 text-white transition-colors hover:text-accent md:hidden"
           >
             <svg
               className="h-8 w-8"
@@ -150,7 +150,7 @@ export default function Nav() {
       {menuOpen && (
         <div
           id="mobile-menu"
-          className="animate-slide-down border-t-4 border-black md:hidden"
+          className="animate-slide-down border-t-4 border-white/20 md:hidden"
         >
           <ul className="mx-auto max-w-7xl px-4 py-2">
             {NAV_LINKS.map((link) => (
@@ -158,8 +158,8 @@ export default function Nav() {
                 <Link
                   href={link.href}
                   aria-current={isActive(pathname, link.href) ? "page" : undefined}
-                  className={`block py-3 text-lg font-bold transition-colors hover:text-primary ${
-                    isActive(pathname, link.href) ? "text-primary" : "text-black"
+                  className={`block py-3 text-lg font-bold transition-colors hover:text-accent ${
+                    isActive(pathname, link.href) ? "text-accent" : "text-white"
                   }`}
                 >
                   {link.label}

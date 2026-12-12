@@ -78,7 +78,7 @@ export default function NavSearch({ fullWidth = false }: { fullWidth?: boolean }
         Search majors and merch
       </label>
       <div className="relative">
-        <span className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-500">
+        <span className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-300">
           <svg
             className="h-4 w-4"
             fill="none"
@@ -106,7 +106,7 @@ export default function NavSearch({ fullWidth = false }: { fullWidth?: boolean }
           }}
           onFocus={() => setOpen(true)}
           onKeyDown={handleKeyDown}
-          className="w-full rounded-lg border-4 border-black bg-white py-2 pl-9 pr-3 text-sm font-semibold text-black placeholder:text-gray-500 focus:border-primary focus:outline-none"
+          className="w-full rounded-lg border-4 border-white bg-black py-2 pl-9 pr-3 text-sm font-semibold text-white placeholder:text-gray-400 focus:border-accent focus:outline-none [&::-webkit-search-cancel-button]:brightness-0 [&::-webkit-search-cancel-button]:invert"
         />
       </div>
 

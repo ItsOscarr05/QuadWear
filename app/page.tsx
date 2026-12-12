@@ -83,17 +83,17 @@ export default function HomePage() {
     <div>
       {/* Hero Section */}
       <section className="section-black relative overflow-hidden py-24 px-4">
-        {/* Oversized logo watermark: white logo at low opacity reads as dark grey on the
-            black background, and is deliberately larger than the section so it's cropped. */}
+        {/* Oversized logo-head watermark: white logo at low opacity reads as dark grey on
+            the black background, and is deliberately larger than the section so it's cropped. */}
         <Image
-          src="/quadwear_inverted_transparent.png"
+          src="/quadwear_head_inverted.png"
           alt=""
           aria-hidden
-          width={1024}
-          height={1024}
+          width={345}
+          height={457}
           priority
-          sizes="(min-width: 768px) 1300px, 800px"
-          className="pointer-events-none absolute left-1/2 top-1/2 w-[800px] max-w-none -translate-x-[40%] -translate-y-[48%] select-none opacity-[0.14] md:w-[1300px]"
+          sizes="(min-width: 768px) 600px, 420px"
+          className="pointer-events-none absolute right-[-12%] top-1/2 h-[640px] w-auto max-w-none -translate-y-1/2 select-none opacity-[0.14] md:right-[-2%] md:h-[740px]"
         />
         <div className="relative z-10 max-w-4xl mx-auto text-center">
           <h1 className="text-6xl md:text-7xl font-bold mb-6 text-white">

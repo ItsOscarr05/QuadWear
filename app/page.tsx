@@ -8,6 +8,14 @@ import type { ProductCatalog } from "@/lib/types/product";
 import { PRODUCT_CARD_IMAGE_DISPLAY_CLASS } from "@/lib/productImageDisplay";
 import { EmptyStateFeatured } from "@/components/empty-state";
 
+const TRUST_ITEMS = [
+  "Student-designed",
+  "Hand-drawn graphics",
+  "Every major",
+  "100% cotton",
+  "Unisex fit",
+];
+
 export default function HomePage() {
   const [featuredProducts, setFeaturedProducts] = useState<ProductCatalog[]>([]);
   const [openFAQ, setOpenFAQ] = useState<number | null>(null);
@@ -101,16 +109,29 @@ export default function HomePage() {
       {/* Trust Row */}
       <section className="bg-white border-b-4 border-black py-8">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-            <div className="border-r-4 border-black md:border-r-4 md:border-b-0 border-b-4 pb-8 md:pb-0 md:pr-8">
-              <p className="font-bold text-lg text-black">Free exchanges</p>
-            </div>
-            <div className="border-r-4 border-black md:border-r-4 md:border-b-0 border-b-4 pb-8 md:pb-0 md:pr-8">
-              <p className="font-bold text-lg text-black">Secure checkout</p>
-            </div>
-            <div>
-              <p className="font-bold text-lg text-black">Student-designed</p>
-            </div>
+          {/* 2 columns on mobile (last item spans both), 5 across on desktop. */}
+          <div className="grid grid-cols-2 md:grid-cols-5 text-center">
+            {TRUST_ITEMS.map((label, i) => {
+              const isLast = i === TRUST_ITEMS.length - 1;
+              return (
+                <div
+                  key={label}
+                  className={[
+                    "flex items-center justify-center border-black px-3 py-4",
+                    // Mobile: divider between the two columns and under every row but the last.
+                    i % 2 === 0 && !isLast ? "border-r-4" : "",
+                    !isLast ? "border-b-4" : "",
+                    // Desktop: vertical dividers only, no horizontal ones.
+                    "md:border-b-0",
+                    isLast ? "col-span-2 md:col-span-1 md:border-r-0" : "md:border-r-4",
+                  ].join(" ")}
+                >
+                  <p className="font-bold text-base md:text-lg text-black">
+                    {label}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>

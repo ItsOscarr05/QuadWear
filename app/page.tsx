@@ -82,7 +82,9 @@ export default function HomePage() {
   return (
     <div>
       {/* Hero Section */}
-      <section className="section-black relative overflow-hidden py-24 px-4">
+      {/* The navbar floats over the top of this section on this page (see Nav.tsx), so the
+          top padding includes the navbar height (~98px desktop, ~121px mobile). */}
+      <section className="section-black relative overflow-hidden px-4 pb-24 pt-[13.5rem] md:pt-48">
         {/* Oversized logo-head watermark: white logo at low opacity reads as dark grey on
             the black background, and is deliberately larger than the section so it's cropped. */}
         <Image

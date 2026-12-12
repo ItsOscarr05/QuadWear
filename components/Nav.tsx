@@ -22,6 +22,7 @@ export default function Nav() {
   const [cartCount, setCartCount] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
+  const isHome = pathname === "/";
 
   useEffect(() => {
     const updateCartCount = () => {
@@ -45,7 +46,17 @@ export default function Nav() {
   }, [pathname]);
 
   return (
-    <nav className="sticky top-0 z-50 w-full border-b-4 border-black bg-black text-white">
+    <nav
+      className={`z-50 w-full border-b-4 text-white ${
+        isHome ? "absolute inset-x-0 top-0" : "relative"
+      } ${
+        // On the landing page the navbar floats transparently over the hero so the two
+        // read as one black block (and the hero watermark can run up behind it).
+        isHome && !menuOpen
+          ? "border-transparent bg-transparent"
+          : "border-black bg-black"
+      }`}
+    >
       {/* Desktop: logo | links centered in remaining space | search + cart.
           Mobile: logo | cart + menu button, with search on its own row below. */}
       <div className="mx-auto flex min-h-[4rem] w-full max-w-7xl items-center gap-2 px-4 sm:gap-3 sm:px-6 lg:gap-6 lg:px-8">

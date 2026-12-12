@@ -147,24 +147,106 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Shop by Category */}
-      <section className="section-black py-20 px-4">
+      {/* Featured Collection */}
+      <section className="bg-white py-20 px-4">
         <div className="max-w-7xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 text-white">
-            Shop by Major
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4 text-black">
+            Trending Designs
           </h2>
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-            {MAJORS.map((m) => (
-              <Link
-                key={m.slug}
-                href={`/shop?major=${m.slug}`}
-                className="bg-white rounded-lg p-6 text-center transition-all duration-200 border-4 border-primary hover:border-accent"
-              >
-                <p className="font-bold text-lg text-black">{m.name}</p>
-              </Link>
-            ))}
-          </div>
+          {featuredProducts.length === 0 && (
+            <div className="max-w-lg mx-auto mt-12">
+              <EmptyStateFeatured>
+                <Link href="/shop" className="btn-primary inline-block">
+                  Browse shop
+                </Link>
+              </EmptyStateFeatured>
+            </div>
+          )}
         </div>
+
+        {featuredProducts.length > 0 && (
+          <>
+            {/* Left-to-right marquee (mirror of the trust banner). Full-bleed, with soft
+                faded edges. The track holds two identical groups so the loop is seamless;
+                it pauses on hover. With reduced motion it becomes a static, wrapped row. */}
+            <div className="group mt-12 overflow-hidden px-0 pb-3 pt-1 [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)] motion-reduce:[mask-image:none]">
+              <div className="flex w-max animate-marquee-reverse group-hover:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none motion-reduce:justify-center">
+                {[0, 1].map((copy) => {
+                  const repeats = Math.ceil(
+                    TRENDING_MIN_CARDS_PER_GROUP / featuredProducts.length,
+                  );
+                  const cards = Array.from(
+                    { length: repeats },
+                    () => featuredProducts,
+                  ).flat();
+                  return (
+                    <ul
+                      key={copy}
+                      className={`flex shrink-0 ${
+                        copy === 1
+                          ? "motion-reduce:hidden"
+                          : "motion-reduce:flex-wrap motion-reduce:justify-center"
+                      }`}
+                    >
+                      {cards.map((product, i) => {
+                        const badges = JSON.parse(product.badges || "[]");
+                        // Only the first set is real content; repeats are visual filler.
+                        const isFiller =
+                          copy === 1 || i >= featuredProducts.length;
+                        return (
+                          <li
+                            key={`${product.id}-${i}`}
+                            aria-hidden={isFiller ? true : undefined}
+                            className={`w-64 shrink-0 pr-6 sm:w-72 ${
+                              isFiller ? "motion-reduce:hidden" : ""
+                            }`}
+                          >
+                            <Link
+                              href={`/shop/${product.slug}`}
+                              tabIndex={isFiller ? -1 : undefined}
+                              className="card-sticker group/card block h-full"
+                            >
+                              {badges.length > 0 && (
+                                <div className="mb-2">
+                                  <span className="inline-block bg-accent text-black text-xs font-bold px-3 py-1 rounded-full border-2 border-black">
+                                    {badges[0]}
+                                  </span>
+                                </div>
+                              )}
+                              <div className="relative aspect-square mb-4 overflow-hidden rounded-lg bg-white">
+                                <Image
+                                  src={product.mockupImage || product.designImage}
+                                  alt={isFiller ? "" : product.name}
+                                  fill
+                                  sizes="288px"
+                                  className={`${PRODUCT_CARD_IMAGE_DISPLAY_CLASS} transition-transform duration-300 group-hover/card:brightness-[1.06]`}
+                                />
+                              </div>
+                              <h3 className="font-bold text-lg mb-1 text-black">
+                                {product.name}
+                              </h3>
+                              <p className="text-sm text-gray-600 mb-2">
+                                {product.major}
+                              </p>
+                              <p className="text-2xl font-bold text-primary">
+                                ${(product.price / 100).toFixed(2)}
+                              </p>
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  );
+                })}
+              </div>
+            </div>
+            <div className="text-center mt-12">
+              <Link href="/shop" className="btn-secondary inline-block">
+                Shop All Designs
+              </Link>
+            </div>
+          </>
+        )}
       </section>
 
       {/* Benefits/Features Section */}
@@ -272,108 +354,6 @@ export default function HomePage() {
             </div>
           </div>
         </div>
-      </section>
-
-      {/* Featured Collection */}
-      <section className="bg-white py-20 px-4">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4 text-black">
-            Trending Designs
-          </h2>
-          {featuredProducts.length === 0 && (
-            <div className="max-w-lg mx-auto mt-12">
-              <EmptyStateFeatured>
-                <Link href="/shop" className="btn-primary inline-block">
-                  Browse shop
-                </Link>
-              </EmptyStateFeatured>
-            </div>
-          )}
-        </div>
-
-        {featuredProducts.length > 0 && (
-          <>
-            {/* Left-to-right marquee (mirror of the trust banner). Full-bleed, with soft
-                faded edges. The track holds two identical groups so the loop is seamless;
-                it pauses on hover. With reduced motion it becomes a static, wrapped row. */}
-            <div className="group mt-12 overflow-hidden px-0 pb-3 pt-1 [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)] motion-reduce:[mask-image:none]">
-              <div className="flex w-max animate-marquee-reverse group-hover:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none motion-reduce:justify-center">
-                {[0, 1].map((copy) => {
-                  const repeats = Math.ceil(
-                    TRENDING_MIN_CARDS_PER_GROUP / featuredProducts.length,
-                  );
-                  const cards = Array.from(
-                    { length: repeats },
-                    () => featuredProducts,
-                  ).flat();
-                  return (
-                    <ul
-                      key={copy}
-                      className={`flex shrink-0 ${
-                        copy === 1
-                          ? "motion-reduce:hidden"
-                          : "motion-reduce:flex-wrap motion-reduce:justify-center"
-                      }`}
-                    >
-                      {cards.map((product, i) => {
-                        const badges = JSON.parse(product.badges || "[]");
-                        // Only the first set is real content; repeats are visual filler.
-                        const isFiller =
-                          copy === 1 || i >= featuredProducts.length;
-                        return (
-                          <li
-                            key={`${product.id}-${i}`}
-                            aria-hidden={isFiller ? true : undefined}
-                            className={`w-64 shrink-0 pr-6 sm:w-72 ${
-                              isFiller ? "motion-reduce:hidden" : ""
-                            }`}
-                          >
-                            <Link
-                              href={`/shop/${product.slug}`}
-                              tabIndex={isFiller ? -1 : undefined}
-                              className="card-sticker group/card block h-full"
-                            >
-                              {badges.length > 0 && (
-                                <div className="mb-2">
-                                  <span className="inline-block bg-accent text-black text-xs font-bold px-3 py-1 rounded-full border-2 border-black">
-                                    {badges[0]}
-                                  </span>
-                                </div>
-                              )}
-                              <div className="relative aspect-square mb-4 overflow-hidden rounded-lg bg-white">
-                                <Image
-                                  src={product.mockupImage || product.designImage}
-                                  alt={isFiller ? "" : product.name}
-                                  fill
-                                  sizes="288px"
-                                  className={`${PRODUCT_CARD_IMAGE_DISPLAY_CLASS} transition-transform duration-300 group-hover/card:brightness-[1.06]`}
-                                />
-                              </div>
-                              <h3 className="font-bold text-lg mb-1 text-black">
-                                {product.name}
-                              </h3>
-                              <p className="text-sm text-gray-600 mb-2">
-                                {product.major}
-                              </p>
-                              <p className="text-2xl font-bold text-primary">
-                                ${(product.price / 100).toFixed(2)}
-                              </p>
-                            </Link>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  );
-                })}
-              </div>
-            </div>
-            <div className="text-center mt-12">
-              <Link href="/shop" className="btn-secondary inline-block">
-                Shop All Designs
-              </Link>
-            </div>
-          </>
-        )}
       </section>
 
       {/* How It Works */}
@@ -525,6 +505,26 @@ export default function HomePage() {
               <p className="font-bold text-black">Jordan K.</p>
               <p className="text-sm text-gray-600">UVA • Psychology</p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Shop by Category */}
+      <section className="section-black py-20 px-4">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 text-white">
+            Shop by Major
+          </h2>
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+            {MAJORS.map((m) => (
+              <Link
+                key={m.slug}
+                href={`/shop?major=${m.slug}`}
+                className="bg-white rounded-lg p-6 text-center transition-all duration-200 border-4 border-primary hover:border-accent"
+              >
+                <p className="font-bold text-lg text-black">{m.name}</p>
+              </Link>
+            ))}
           </div>
         </div>
       </section>

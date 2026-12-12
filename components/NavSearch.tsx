@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState, useEffect } from "react";
+import { useId, useMemo, useRef, useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { MAJORS } from "@/lib/majors";
 import { EmptySearchHint } from "@/components/empty-state";
@@ -8,8 +8,13 @@ import { EmptySearchHint } from "@/components/empty-state";
 const MERCH_ENTRY = { label: "QuadWear Merch", href: "/shop/merch" };
 const MERCH_KEYWORDS = ["merch", "quadwear", "quadwear merch"];
 
-export default function NavSearch() {
+/** Fixed widths beside the nav links on desktop — do not flex-grow or it overlaps the centered links. */
+const DESKTOP_WIDTH =
+  "w-[min(100%,16rem)] shrink-0 sm:w-[min(100%,17rem)] md:w-[min(100%,18rem)] lg:w-[min(100%,22rem)] xl:w-[min(100%,26.5rem)] max-w-[425px]";
+
+export default function NavSearch({ fullWidth = false }: { fullWidth?: boolean }) {
   const router = useRouter();
+  const inputId = useId();
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -64,13 +69,12 @@ export default function NavSearch() {
 
   const showDropdown = open && query.trim().length > 0;
 
-  /* Right cluster beside cart: fixed max width — do not flex-grow or it overlaps viewport-centered nav */
   return (
     <div
       ref={containerRef}
-      className="relative w-[min(100%,16rem)] shrink-0 sm:w-[min(100%,17rem)] md:w-[min(100%,18rem)] lg:w-[min(100%,22rem)] xl:w-[min(100%,26.5rem)] max-w-[425px]"
+      className={`relative ${fullWidth ? "w-full" : DESKTOP_WIDTH}`}
     >
-      <label htmlFor="nav-search" className="sr-only">
+      <label htmlFor={inputId} className="sr-only">
         Search majors and merch
       </label>
       <div className="relative">
@@ -91,7 +95,7 @@ export default function NavSearch() {
           </svg>
         </span>
         <input
-          id="nav-search"
+          id={inputId}
           type="search"
           autoComplete="off"
           placeholder="Majors & merch…"

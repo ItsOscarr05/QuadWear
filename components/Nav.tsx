@@ -2,12 +2,22 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import { getCart, getCartTotalQuantity } from "@/lib/cart";
 import NavSearch from "@/components/NavSearch";
 
+const NAV_LINKS = [
+  { href: "/shop", label: "Shop" },
+  { href: "/shop/major", label: "Majors" },
+  { href: "/shop/merch", label: "Merch" },
+  { href: "/about", label: "About" },
+];
+
 export default function Nav() {
   const [cartCount, setCartCount] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const updateCartCount = () => {
@@ -25,54 +35,48 @@ export default function Nav() {
     };
   }, []);
 
+  // Close the mobile menu whenever the route changes.
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
   return (
     <nav className="sticky top-0 z-50 w-full border-b-4 border-black bg-white">
-      {/* Three columns: logo | nav centered in remaining space | search+cart — avoids overlap with viewport-centered absolute nav */}
+      {/* Desktop: logo | links centered in remaining space | search + cart.
+          Mobile: logo | cart + menu button, with search on its own row below. */}
       <div className="mx-auto flex min-h-[4rem] w-full max-w-7xl items-center gap-2 px-4 sm:gap-3 sm:px-6 lg:gap-6 lg:px-8">
         <Link
           href="/"
-          className="relative z-40 ml-2 flex shrink-0 items-center sm:ml-4 lg:ml-6"
+          className="relative z-40 flex shrink-0 items-center md:ml-4 lg:ml-6"
         >
           <Image
             src="/quadwear-logo.png"
             alt="QuadWear"
             width={380}
             height={256}
-            className="h-24 w-auto object-contain"
+            className="h-16 w-auto object-contain md:h-24"
           />
         </Link>
 
         <div className="pointer-events-auto hidden min-w-0 flex-1 items-center justify-center gap-3 px-1 sm:px-2 md:flex lg:gap-4 lg:px-4">
-          <Link
-            href="/shop"
-            className="text-black hover:text-primary transition-colors font-bold text-lg whitespace-nowrap"
-          >
-            Shop
-          </Link>
-          <Link
-            href="/shop/major"
-            className="text-black hover:text-primary transition-colors font-bold text-lg whitespace-nowrap"
-          >
-            Majors
-          </Link>
-          <Link
-            href="/shop/merch"
-            className="text-black hover:text-primary transition-colors font-bold text-lg whitespace-nowrap"
-          >
-            Merch
-          </Link>
-          <Link
-            href="/about"
-            className="text-black hover:text-primary transition-colors font-bold text-lg whitespace-nowrap"
-          >
-            About
-          </Link>
+          {NAV_LINKS.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="text-black hover:text-primary transition-colors font-bold text-lg whitespace-nowrap"
+            >
+              {link.label}
+            </Link>
+          ))}
         </div>
 
         <div className="relative z-40 ml-auto flex shrink-0 items-center justify-end gap-2 sm:gap-3 lg:gap-4">
-          <NavSearch />
+          <div className="hidden md:block">
+            <NavSearch />
+          </div>
           <Link
             href="/cart"
+            aria-label="Cart"
             className="relative mr-1 shrink-0 sm:mr-2 lg:mr-4"
           >
             <svg
@@ -94,8 +98,62 @@ export default function Nav() {
               </span>
             )}
           </Link>
+          <button
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            className="shrink-0 text-black transition-colors hover:text-primary md:hidden"
+          >
+            <svg
+              className="h-8 w-8"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              strokeWidth={3}
+              aria-hidden
+            >
+              {menuOpen ? (
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              ) : (
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              )}
+            </svg>
+          </button>
         </div>
       </div>
+
+      {/* Mobile search row */}
+      <div className="px-4 pb-3 md:hidden">
+        <NavSearch fullWidth />
+      </div>
+
+      {/* Mobile menu */}
+      {menuOpen && (
+        <div id="mobile-menu" className="border-t-4 border-black md:hidden">
+          <ul className="mx-auto max-w-7xl px-4 py-2">
+            {NAV_LINKS.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="block py-3 text-lg font-bold text-black transition-colors hover:text-primary"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </nav>
   );
 }

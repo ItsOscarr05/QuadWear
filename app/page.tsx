@@ -82,8 +82,20 @@ export default function HomePage() {
   return (
     <div>
       {/* Hero Section */}
-      <section className="section-black py-24 px-4">
-        <div className="max-w-4xl mx-auto text-center">
+      <section className="section-black relative overflow-hidden py-24 px-4">
+        {/* Oversized logo watermark: white logo at low opacity reads as dark grey on the
+            black background, and is deliberately larger than the section so it's cropped. */}
+        <Image
+          src="/quadwear_inverted_transparent.png"
+          alt=""
+          aria-hidden
+          width={1024}
+          height={1024}
+          priority
+          sizes="(min-width: 768px) 1300px, 800px"
+          className="pointer-events-none absolute left-1/2 top-1/2 w-[800px] max-w-none -translate-x-[40%] -translate-y-[48%] select-none opacity-[0.14] md:w-[1300px]"
+        />
+        <div className="relative z-10 max-w-4xl mx-auto text-center">
           <h1 className="text-6xl md:text-7xl font-bold mb-6 text-white">
             Represent your major authentically.
           </h1>

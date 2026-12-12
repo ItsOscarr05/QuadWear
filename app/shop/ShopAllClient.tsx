@@ -335,14 +335,14 @@ export default function ShopAllClient() {
                           aria-label={`Color ${c.name}`}
                           aria-pressed={active}
                           onClick={() => setColor(c.key)}
-                          className={`h-7 w-7 shrink-0 rounded-full border-2 transition-shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
+                          className={`h-7 w-7 shrink-0 rounded-full border-2 transition duration-150 ease-out hover:scale-110 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:scale-100 motion-reduce:active:scale-100 ${
                             isLightHex(c.hex, c.name)
                               ? "border-gray-400"
                               : "border-black"
                           } ${
                             active
-                              ? "ring-2 ring-primary ring-offset-2"
-                              : "ring-1 ring-gray-300 hover:ring-gray-500"
+                              ? "ring-2 ring-primary ring-offset-2 hover:ring-primary active:ring-accent"
+                              : "ring-1 ring-gray-300 hover:ring-2 hover:ring-primary hover:ring-offset-1 active:ring-2 active:ring-accent active:ring-offset-1"
                           }`}
                           style={{ backgroundColor: c.hex }}
                         />

@@ -61,7 +61,9 @@ export default function ShopAllClient() {
   const tab = parseTab(searchParams.get("category"));
   const sort = parseSort(searchParams.get("sort"));
   const selectedMajors = searchParams.getAll("major");
-  const selectedColors = searchParams.getAll("color").map((c) => c.toLowerCase());
+  // Only one color can be active at a time (extra ?color= values in a URL are ignored).
+  const selectedColor = searchParams.get("color")?.toLowerCase() ?? null;
+  const selectedColors = selectedColor ? [selectedColor] : [];
   const selectedSize = searchParams.get("size");
 
   const [products, setProducts] = useState<ProductCatalog[]>([]);
@@ -95,7 +97,15 @@ export default function ShopAllClient() {
     router.replace(buildHref(mutate), { scroll: false });
   };
 
-  const toggleMulti = (key: "major" | "color", value: string) => {
+  const setColor = (color: string) => {
+    update((p) => {
+      const isActive = p.get("color")?.toLowerCase() === color;
+      p.delete("color");
+      if (!isActive) p.set("color", color);
+    });
+  };
+
+  const toggleMulti = (key: "major", value: string) => {
     update((p) => {
       const current = p.getAll(key);
       p.delete(key);
@@ -319,7 +329,7 @@ export default function ShopAllClient() {
                           title={c.name}
                           aria-label={`Color ${c.name}`}
                           aria-pressed={active}
-                          onClick={() => toggleMulti("color", c.key)}
+                          onClick={() => setColor(c.key)}
                           className={`h-7 w-7 shrink-0 rounded-full border-2 transition-shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
                             isLightHex(c.hex, c.name)
                               ? "border-gray-400"
